@@ -323,8 +323,17 @@ const ST = {
       const r = Story.prog().ev ?? 0, nm = playerName();
       return [
         L('m', nm ? `${nm}... iya, kamu. Aku lagi manggil orang yang duduk di balik layar itu.` : 'Hei... iya, kamu, yang lagi duduk di balik layar. Namamu aja belum kamu kasih tahu ke aku, lho.', 'smile'),
-        L('m', `Nilaimu ${r * 10}. Padahal buat lanjut ke akhir cerita, minimal harus 70.`, 'talk'),
-        L('m', 'Jadi ceritanya berhenti di sini dulu ya. Nutup tab juga nggak bakal ngubah nilainya kok, hehe.', 'talk'),
+        L('m', 'Jangan cari tombol MENU ya, lagi nggak ada. Aku pengin kita ngobrol berdua dulu.', 'smile'),
+        L('m', `Nilaimu ${r * 10}. Jawaban benarnya ${r} dari 10 soal.`, 'talk'),
+        L('m', `Buat lanjut ke akhir cerita, minimal harus 70. Jadi kurang ${7 - r} jawaban benar lagi.`, 'talk'),
+        L('m', 'Padahal Natsuki udah nyiapin cupcake lho. Frosting pink putih, pakai cherry merah di atasnya.', 'smile'),
+        L('m', 'Sayori juga udah siap-siap tepuk tangan. Terpaksa kusuruh duduk lagi, hehe.', 'laugh'),
+        L('m', `Kamu kecewa${nm ? ', ' + nm : ''}? Wajar kok. Aku juga pengin lihat kamu sampai ke akhir.`, 'talk'),
+        L('m', 'Tapi satu nilai jelek nggak bikin kamu jadi bodoh. Itu cuma tanda ada bagian yang belum nempel.', 'talk'),
+        L('m', 'Coba inget lagi: AND butuh semua input 1, OR cukup salah satu, dan NOT cuma membalik.', 'talk'),
+        L('m', 'Yang suka ngecoh itu NAND sama NOR. Hasilnya kebalikan dari AND sama OR.', 'wink'),
+        L('m', 'Mau baca Materi dulu? Nanti di layar Evaluasi pencet MENU aja. Aku nggak tersinggung kok.', 'smile'),
+        L('m', 'Oh ya, nutup tab juga nggak bakal ngubah nilainya. Semuanya udah kesimpan di browser ini, hehe.', 'wink'),
         L('m', `Tenang${nm ? ', ' + nm : ''}, aku nggak marah. Kita ulang Evaluasinya, aku tungguin di sini.`, 'laugh')
       ];
     },
