@@ -146,7 +146,15 @@ const Snd = {
     return b ? b.duration : 2.3;
   },
   unsolo() { if (this.out) this.out.gain.value = 1; if (this.m) this.m.muted = this.muted },
+  // derau digital pendek untuk bad ending (tanpa file): potongan acak berupa desis, nada kotak, atau hening
+  glitch() {
+    const c = this.ac; if (this.muted || this.sv <= 0 || !c || c.state !== 'running') return;
+    const sr = c.sampleRate, b = c.createBuffer(1, sr * 1.1 | 0, sr), d = b.getChannelData(0), step = sr * .045 | 0;
+    for (let i = 0, k = 0, f = 0; i < d.length; i++) { if (i % step === 0) { k = Math.random() * 3 | 0; f = 60 + Math.random() * 900 } d[i] = k === 0 ? Math.random() * 2 - 1 : k === 1 ? Math.sign(Math.sin(i * f * 6.283 / sr)) : 0 }
+    const s = c.createBufferSource(), g = c.createGain(); s.buffer = b; g.gain.value = .14 * clamp01(this.sv); s.connect(g); g.connect(this.out); s.start();
+  },
   music(n) {
+    if (!n) { this.cur = null; if (this.m) { clearTimeout(this.m._to); clearInterval(this.m._iv); this.m.pause() } return }   // bad ending: musik mati, hanya efek suara
     if (this.cur === n) return; this.cur = n; const old = this.m, g = this.MG[n] || 1, slow = g < 1 || (old && old._g < 1);
     let a = this.mbuf[n];
     if (!a) { a = new Audio(`assets/audio/${n}.ogg`); a.loop = true; this.mbuf[n] = a }

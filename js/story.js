@@ -163,10 +163,10 @@ const preloadExpr = () => Object.keys(EX).forEach(k => new Set(Object.values(EX[
 function narrScene(id) {
   const A = ST[id], el = $('#scene'), lines = typeof A.lines === 'function' ? A.lines() : A.lines;
   const all = [...lines, ...(A.win || []), ...(A.hints || []), ...(A.ask ? A.ask.opts.flatMap(o => o.lines) : [])], keys = ['sayori', 'yuri', 'natsuki', 'monika'].filter(k => all.some(l => l[2] === k)), pos = NPOS[keys.length];
-  el.classList.add('narr'); el.classList.toggle('kz', !!A.kz);
+  el.classList.add('narr'); el.classList.toggle('kz', !!A.kz); el.classList.toggle('bad', !!A.lock);
   el.innerHTML = `<div class="bg" data-b="${A.bg}" style="background-image:url(assets/img/${A.bg}.webp)"></div><div class="top"><button class="btn sm" id="back">◀ MENU</button><b>CERITA</b><i class="hintc">${A.title}</i></div>
-  <div class="nar">${keys.map((k, i) => `<div class="ns" data-k="${k}" style="--x:${pos[i]}%;--h:${NH[k]}"><img alt="" src="assets/img/sprites/${k}.webp"></div>`).join('')}</div><div id="panel" class="panel npanel"></div><div class="dlg"></div><button class="btn big ngo" hidden>${A.go || 'LANJUT ▶'}</button>`;
-  const cast = {}; keys.forEach(k => cast[k] = { key: k, cfg: CHARS[k], setExpression(e) { const im = $(`.ns[data-k=${k}] img`, el), src = exSrc(k, e); if (im && !im.src.endsWith(src)) im.src = src } });
+  <div class="nar">${keys.map((k, i) => `<div class="ns" data-k="${k}" style="--x:${pos[i]}%;--h:${NH[k]}"><img alt="" src="${A.src ? A.src() : `assets/img/sprites/${k}.webp`}"></div>`).join('')}</div><div id="panel" class="panel npanel"></div><div class="dlg"></div><button class="btn big ngo" hidden>${A.go || 'LANJUT ▶'}</button>`;
+  const cast = {}; keys.forEach(k => cast[k] = { key: k, cfg: CHARS[k], setExpression(e) { const im = $(`.ns[data-k=${k}] img`, el), src = A.src ? A.src(e) : exSrc(k, e); if (im && !im.src.endsWith(src)) im.src = src } });
   const d = new Dialogue($('.dlg', el), cast[lines[0][2]], cast); d.base = lines[0][2];
   const vis = new Set(A.reveal ? [lines[0][2]] : keys), place = () => { const ks = keys.filter(k => vis.has(k)); ks.forEach((k, i) => $(`.ns[data-k=${k}]`, el).style.setProperty('--x', NPOS[ks.length][i] + '%')); $$('.ns', el).forEach(n => n.classList.toggle('off', !vis.has(n.dataset.k))) };
   if (A.reveal) place();   // adegan pembuka: hanya pembicara pertama yang tampil, lainnya masuk saat pertama bicara
@@ -195,16 +195,17 @@ function narrScene(id) {
   };
   const after = () => { if (phase === 0) { phase = 1; askUI() } else if (phase === 2) done() };
   const watch = setInterval(() => { if (!d.typing && !d.q.length && d.shown && phase !== 1) { after(); if (phase === 2) clearInterval(watch) } }, 200);
-  d.say(first, after);
+  const wait1 = setTimeout(() => d.say(first, after), A.lock ? 1400 : 0);   // bad ending: dialog mulai setelah glitch selesai
   $('#back').onclick = () => requestBack('menu');
   bindSceneKeys(d, () => e => {
+    if (A.lock && e.key === 'Escape') return true;   // tidak bisa keluar lewat Esc: hanya tombol OK
     if ((e.key === 'Enter' || e.key === ' ') && !goBtn.hidden && phase === 2 && document.activeElement?.tagName !== 'BUTTON') {
       e.preventDefault(); goBtn.click(); return true;
     }
   }, 'menu');
   $$('.ns', el).forEach(n => n.classList.toggle('on', n.dataset.k === lines[0][2]));
   el.classList.add('on');
-  scene = { cleanup() { clearInterval(watch); askEnd(); d.destroy(); el.classList.remove('narr', 'kz'); el.innerHTML = ''; document.onkeydown = null } };
+  scene = { cleanup() { clearTimeout(wait1); clearInterval(watch); askEnd(); d.destroy(); el.classList.remove('narr', 'kz', 'bad'); el.innerHTML = ''; document.onkeydown = null } };
 }
 
 /* NASKAH CERITA */
@@ -316,6 +317,28 @@ const ST = {
       L('m', 'Habis ini cerita kita selesai, tinggal santai minum teh Yuri sama makan cupcake Natsuki.', 'wink')
     ]
   },
+  n_bad: {
+    bg: 'bad_room', title: '', lock: true, src: badImg, next: () => retryEval(),
+    lines: () => {
+      const r = Story.prog().ev ?? 0, nm = playerName();
+      return [
+        L('m', nm ? `${nm}... iya, kamu. Aku lagi manggil orang yang duduk di balik layar itu.` : 'Hei... iya, kamu, yang lagi duduk di balik layar. Namamu aja belum kamu kasih tahu ke aku, lho.', 'smile'),
+        L('m', `Nilaimu ${r * 10}. Padahal buat lanjut ke akhir cerita, minimal harus 70.`, 'talk'),
+        L('m', 'Jadi ceritanya berhenti di sini dulu ya. Nutup tab juga nggak bakal ngubah nilainya kok, hehe.', 'talk'),
+        L('m', `Tenang${nm ? ', ' + nm : ''}, aku nggak marah. Kita ulang Evaluasinya, aku tungguin di sini.`, 'laugh')
+      ];
+    },
+    card: (panel, d) => {
+      panel.innerHTML = '<div class="retry" role="alertdialog" aria-label="Retry?"><p>Retry?</p><button type="button">OK</button></div>';
+      Snd.sfx('openOS');
+      const b = $('button', panel);
+      b.onclick = () => {
+        b.disabled = true; Snd.sfx('select'); d.say([['Pilihan bagus. Lagian tombolnya emang cuma satu, hehe.', 'wink']]);
+        setTimeout(() => { if (!b.isConnected) return; glitch(); setTimeout(retryEval, 250) }, 2400);
+      };
+      b.focus({ preventScroll: true });
+    }
+  },
   n_end: {
     bg: 'DDLCbg', title: 'Akhir cerita', go: 'KEMBALI KE MENU',
     next: () => { Story.on = false; go('menu') },
@@ -336,6 +359,11 @@ const ST = {
     card: panel => {
       const p = Story.prog(), r = p.ev ?? 0, g = GRADES.find(x => r >= x.min);
       panel.innerHTML = `<div class="startcard res" data-t="monika"><h2>HASIL CERITA</h2><div class="rg"><div><b>${p.lat ?? '-'}</b>Latihan /8</div><div><b>${r * 10}</b>Evaluasi</div><div><b>${r / EVAL_N * 100}%</b>Benar</div></div><p class="grade">${g.t}</p><div class="rfoot"><button class="btn" id="again">↻ MAIN CERITA LAGI</button><button class="btn sm" id="dlstory">⬇ UNDUH KARTU</button></div></div>`;
+      const gift = document.createElement('div'); gift.className = 'gift';
+      gift.innerHTML = `<div class="gbox" role="dialog" aria-label="Hadiah cupcake">${CUPCAKE}<b>Hadiah buatmu: cupcake dari Natsuki!</b><button type="button" class="btn big">TERIMA ♥</button></div>`;
+      $('#scene').append(gift); Snd.cue('badge');
+      $('button', gift).onclick = () => { Snd.sfx('select'); gift.remove() };
+      $('button', gift).focus({ preventScroll: true });
       $('#again', panel).onclick = () => { Snd.sfx('select'); Story.start(true) };
       $('#dlstory', panel).onclick = async e => {
         const b = e.currentTarget; Snd.sfx('select');
@@ -514,7 +542,26 @@ Story.leave = () => { Story.replay = false; Story.on = false; go('peta') };
 Story.record = (k, v) => { const p = Story.prog(); p[k] = v; Story.save(p) };
 
 SC.n_intro = () => narrScene('n_intro'); SC.n_1 = () => narrScene('n_1'); SC.n_2 = () => narrScene('n_2'); SC.n_3 = () => narrScene('n_3'); SC.n_4 = () => narrScene('n_4');
-SC.n_end = () => { const p = Story.prog(); p.step = 0; p.done = true; Story.save(p); Ach.add('tm', Date.now()); narrScene('n_end') };
+/* v100: nilai Evaluasi di bawah 70 = bad ending. Langkah tetap di Penutup sampai OK ditekan, lalu kembali ke Evaluasi. */
+Story.failed = () => { const r = Story.prog().ev; return r != null && r < 7 };
+function badImg(e) { return `assets/img/bad/${e || 'smile'}.webp` }
+const glitch = () => {
+  Snd.glitch(); const g = document.createElement('div'); g.className = 'glx';
+  g.innerHTML = Array.from({ length: 9 }, (_, k) => `<i style="top:${k * 11 + 2}%;height:${2 + k * 4 % 9}%;animation-delay:-${k * 47}ms"></i>`).join('');
+  $('#stage').append(g); setTimeout(() => g.remove(), 1400);
+};
+const retryEval = () => { const p = Story.prog(); p.step = STEPS.indexOf('evaluasi'); Story.save(p); go('evaluasi') };
+const CUPCAKE = `<svg viewBox="0 0 200 215" aria-hidden="true"><g stroke="#5b2a3a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M42 130H158L140 205Q100 214 60 205Z" fill="#f7a1c4"/><path d="M64 136L76 204M90 138L94 209M114 138L108 209M138 136L124 204" fill="none" stroke="#fff"/>
+  <path d="M32 130C26 110 50 100 64 104C62 90 84 84 96 90H108C120 84 142 92 138 104C154 100 176 112 168 130C164 144 146 144 138 135C130 147 112 147 100 138C88 147 70 147 62 135C52 145 36 144 32 130Z" fill="#ff8fbd"/>
+  <path d="M52 108C44 88 66 78 80 82C78 68 98 60 108 68C126 58 150 72 138 86C156 88 158 108 142 112C130 120 112 116 101 108C88 119 66 119 52 108Z" fill="#fff"/>
+  <path d="M68 82C62 66 80 56 92 60C94 46 118 44 118 58C134 56 144 74 130 83C112 95 84 94 68 82Z" fill="#ff8fbd"/>
+  <circle cx="103" cy="40" r="19" fill="#e11d37"/><path d="M106 23Q110 6 130 6" fill="none" stroke="#4f7a28" stroke-width="5"/></g>
+  <ellipse cx="96" cy="33" rx="5" ry="7" fill="#fff" opacity=".85" transform="rotate(35 96 33)"/></svg>`;
+
+SC.n_end = () => {
+  if (Story.failed()) { ['smile', 'talk', 'laugh', 'wink'].forEach(e => getPort(badImg(e))); glitch(); narrScene('n_bad'); return }
+  const p = Story.prog(); p.step = 0; p.done = true; Story.save(p); Ach.add('tm', Date.now()); narrScene('n_end') };
 
 /* v78: di Mode Cerita, mengetuk di mana saja memajukan dialog, sama seperti mengetuk kotak dialognya. Pengecekan dilakukan di fase capture, sebelum handler lain mengubah isi layar. Yang dilewati: tombol, tab, saklar, pilihan, kartu bab, kotak dialog dan potret (semuanya berkursor tangan atau berupa kontrol), karena masing-masing sudah punya handler sendiri. Target yang sudah lepas dari halaman dan layar penutup peralihan (#fade) juga dilewati, supaya ketukan saat berpindah layar tidak mengenai dialog yang akan dibuang. */
 document.addEventListener('click', e => {

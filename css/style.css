@@ -1557,3 +1557,25 @@ body:not(.m) .xmsg{margin-top:5px}
 .m .kzsw,.m .kzout{min-width:92px;font-size:15px;padding:1px 6px}.m .kzpic{width:44px;height:44px}
 .m .kzg{width:118px;min-height:76px}.m .kzopt{width:138px;font-size:15px;padding:1px 6px}.m .kzopt .circ{max-width:96px}
 .m .kzn{margin-top:4px;min-height:36px}.m .kzn .ngo{font-size:17px;padding:3px 14px}
+
+/* v100: bad ending (layar glitch, Monika, Retry/OK) dan hadiah cupcake di good ending */
+#scene.bad .top,#scene.bad .ngo{display:none}
+#scene.bad .ns{bottom:15%;height:85%;filter:none}
+#scene.bad .ns img{height:100%}
+#scene.bad .panel{top:auto;bottom:158px;left:50%;translate:-50% 0;transform:none;width:260px;height:auto;overflow:visible;z-index:6}
+.retry{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:space-between;height:208px;background:#fbe6ef;border:4px solid #f4bcd5;box-shadow:0 8px 24px #0007;color:#111;padding:30px 16px 24px;animation:popin .3s var(--ease)}
+.retry p{margin:0;font-size:36px}
+.retry button{font:800 38px/1.3 Nunito,sans-serif;color:#fff;-webkit-text-stroke:8px #b4578f;paint-order:stroke fill;background:none;border:0;padding:0 34px;min-height:52px;cursor:pointer;outline:none}
+.retry button:hover,.retry button:focus-visible{-webkit-text-stroke-color:#7d2f62;scale:1.12}
+.retry button:disabled{opacity:.5;cursor:default}
+.m #scene.bad .panel{top:auto;bottom:104px;width:156px}
+.m .retry{height:114px;padding:12px 10px 6px}.m .retry p{font-size:23px}.m .retry button{font-size:26px;min-height:44px;padding:0 24px}
+.glx{position:absolute;inset:0;z-index:999;overflow:hidden;background:#000;animation:glxout 1.4s steps(1) forwards}
+.glx i{position:absolute;left:-10%;right:-10%;background:linear-gradient(90deg,#0ff9,#f0f9 28%,#0000 52%,#fff7 68%,#0f06 80%,#0000);animation:glxbar .24s steps(3) infinite}
+@keyframes glxbar{0%{translate:-22% 0}50%{translate:18% 60%}100%{translate:-6% -40%}}
+@keyframes glxout{0%{background:#000}58%{background:#0000}70%{background:#000c}82%{background:#0000;opacity:.6}100%{background:#0000;opacity:0}}
+@media (prefers-reduced-motion:reduce){.glx{display:none}}
+.gift{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:#0009}
+.gbox{display:grid;justify-items:center;gap:10px;background:#fff;border:5px solid #f7a1c4;border-radius:18px;padding:18px 40px;font-size:22px;text-align:center;color:#5b2a3a;animation:popin .38s var(--ease)}
+.gbox svg{width:220px;height:auto}
+.m .gbox{gap:4px;padding:8px 22px;font-size:17px}.m .gbox svg{width:130px}

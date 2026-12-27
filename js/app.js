@@ -250,7 +250,7 @@ async function go(id) {
   else if (id === 'settings') { buildSettings(); scrollHint('#settings') }   // musik menu tetap berjalan
   else if (id === 'peta') { buildPeta(); scrollHint('#peta') }
   else if (id === 'ach') { buildAch(); scrollHint('#ach') }
-  else { markSeen(id); if (id !== 'simpick' && id !== 'tutor' && id !== 'harian') { Journey.prev = Journey.last; Journey.last = id === 'simplus' ? 'simulasi' : id } const run = () => { SC[id](); Snd.music(Story.on && SM[id] || (M[id] ? M[id].music : /^sim(pick|plus)$/.test(id) ? M.simulasi.music : 'Lunchbox')) }; await Story.chap(id, run, f) }
+  else { markSeen(id); if (id !== 'simpick' && id !== 'tutor' && id !== 'harian') { Journey.prev = Journey.last; Journey.last = id === 'simplus' ? 'simulasi' : id } const run = () => { SC[id](); Snd.music(Story.on && id === 'n_end' && Story.failed() ? null : Story.on && SM[id] || (M[id] ? M[id].music : /^sim(pick|plus)$/.test(id) ? M.simulasi.music : 'Lunchbox')) }; await Story.chap(id, run, f) }
   curId = id; await wait(soft ? 160 : 40); ok = true
   } catch (e) { console.error(e); if (scene) { try { scene.cleanup() } catch { } scene = null } }
   finally { f.classList.remove('on'); if (soft) f._st = setTimeout(() => f.classList.remove('soft'), 700); busy = false }
