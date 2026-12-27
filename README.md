@@ -1,8 +1,8 @@
 # Doki Doki Logic Club
 
-Visual novel berbasis web untuk belajar rangkaian logika di mata pelajaran Teknik Kontrol Mekatronika (TKM). Pemain belajar gerbang logika bersama Sayori, Yuri, Natsuki, dan Monika dari *Doki Doki Literature Club*: membaca materi, mencoba gerbang, berlatih, lalu mengerjakan evaluasi.
+Visual novel berbasis web untuk belajar rangkaian logika. Player belajar gerbang logika bersama Sayori, Yuri, Natsuki, dan Monika dari *Doki Doki Literature Club*: membaca materi, mencoba gerbang, berlatih, lalu mengerjakan evaluasi.
 
-Proyek ini dibuat dengan HTML, CSS, dan JavaScript biasa. Tidak ada framework, dependensi, maupun langkah build. Game bisa dimainkan di komputer dan HP, dan bisa dipasang ke layar utama seperti aplikasi.
+Proyek ini dibuat dengan HTML, CSS, dan JavaScript. Game bisa dimainkan di komputer dan HP, dan bisa didownload seperti aplikasi.
 
 ![Menu utama](docs/screenshots/menu.webp)
 
@@ -19,7 +19,7 @@ Proyek ini dibuat dengan HTML, CSS, dan JavaScript biasa. Tidak ada framework, d
 
 ## Fitur
 
-Menu utama punya lima bagian belajar (Cerita, Materi, Simulasi, Latihan, Evaluasi), ditambah tombol HARIAN, Pengaturan, Peta, Achievement, dan suara di bagian atas. Susunan menu sama di komputer dan di HP: karakter di sebelah kiri, kartu menu di sebelah kanan dengan sedikit kemiringan. Kartu Cerita menampilkan empat langkah belajar beserta kemajuannya dan tombol MULAI CERITA (LANJUTKAN dan ULANG setelah dimulai). Tiap bagian dipandu satu karakter yang bereaksi terhadap jawaban dan perpindahan antarbagian.
+Menu utama punya lima bagian belajar (Cerita, Materi, Simulasi, Latihan, Evaluasi), ditambah tombol HARIAN, Pengaturan, Peta, Achievement, dan suara di bagian atas. Tiap bagian dipandu satu karakter yang bereaksi terhadap jawaban dan perpindahan antarbagian.
 
 | Bagian | Pemandu | Isi |
 |---|---|---|
@@ -29,7 +29,7 @@ Menu utama punya lima bagian belajar (Cerita, Materi, Simulasi, Latihan, Evaluas
 | Latihan | Natsuki | 16 jenis soal dalam tiga mode: Santai, Waktu, dan Berantai. Hasil berupa bintang, lencana, dan skor terbaik. Tombol PEMBAHASAN di layar hasil membuka soal yang salah beserta jawaban benar dan penjelasannya. |
 | Evaluasi | Monika | 10 soal acak dari bank 19 soal, 30 detik per soal tanpa petunjuk, dengan empat kategori nilai dari "Perlu Belajar Lagi" sampai "Sangat Baik" dan pembahasan soal yang salah. Pemain punya 3 nyawa: setiap jawaban salah mengurangi satu, dan kalau nyawa habis Evaluasi berhenti di soal itu. Soal yang belum dikerjakan tidak dihitung benar. Di luar Mode Cerita, saat nyawa habis kadang muncul jumpscare Monika (peluang 30%): layar jadi hitam, suara lain diam, dan layar hasil baru tampil setelah efek suaranya selesai. |
 
-### Panduan sekali tampil
+### Panduan
 
 Saat game dibuka, Sayori membawakan panduan empat halaman (selamat datang, urutan belajar, cara bermain, serta Harian, Peta, Pengaturan, dan Achievement) satu kali saja. Pemain baru dan pemain lama yang belum pernah melihatnya sama-sama mendapatkannya, tanpa menghapus kemajuan mereka. Panduan bisa dilewati kapan saja dan dibuka lagi dari Pengaturan > Panduan dan Aplikasi.
 
