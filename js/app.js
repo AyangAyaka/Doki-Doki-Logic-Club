@@ -744,9 +744,9 @@ const kindMatch = (o, Q, done, panel) => {
     const side = b.classList.contains('mk') ? 'L' : 'R', cur = side === 'L' ? L : R;
     if (cur) cur.classList.remove('sel'); const same = cur === b; if (side === 'L') L = same ? null : b; else R = same ? null : b; if (!same) b.classList.add('sel');
     if (!L || !R) return;
-    if (L.dataset.g === R.dataset.g) { [L, R].forEach(x => { x.classList.remove('sel'); x.classList.add('ok'); x.disabled = true }); L = R = null; Snd.sfx('select');
-      if (++got === Q.pairs.length) { over = true; clearInterval(panel._tm); tm.textContent = fmt(); done(bad <= 1) } }
-    else { bad++; $('.mbad', o).textContent = `Salah: ${bad}`; const x = [L, R]; x.forEach(y => y.classList.add('bad')); L = R = null; Snd.sfx('cancelMenu'); setTimeout(() => x.forEach(y => y.classList.remove('bad', 'sel')), 450) }
+    if (L.dataset.g === R.dataset.g) { [L, R].forEach(x => { x.classList.remove('sel'); x.classList.add('ok'); x.disabled = true }); L = R = null;
+      if (++got < Q.pairs.length) Snd.cue('ok'); else { over = true; clearInterval(panel._tm); tm.textContent = fmt(); done(bad <= 1) } }
+    else { bad++; $('.mbad', o).textContent = `Salah: ${bad}`; const x = [L, R]; x.forEach(y => y.classList.add('bad')); L = R = null; Snd.cue('bad'); setTimeout(() => x.forEach(y => y.classList.remove('bad', 'sel')), 450) }
   };
 };
 const kindLed = (o, qv, Q, done) => {
@@ -797,7 +797,7 @@ function renderQ(panel, Q, i, n, { reveal, onAns, next, onPick, timer, onTime, l
       const left = Math.max(0, timer - (performance.now() - t0) / 1000), s = Math.ceil(left), low = left <= 10;
       tm.textContent = `${s >= 60 ? 1 : 0}:${String(s % 60).padStart(2, '0')}`; tm.classList.toggle('low', low); bar.classList.toggle('low', low);
       if (reveal && s <= 3 && s !== lastS && left > 0) Snd.tick(); lastS = s;   // detak 3 detik terakhir (Mode Waktu)
-      if (left <= 0) { clearInterval(panel._tt); if (locked) return; locked = true; if (reveal) { Snd.cue('time'); return timeUp() } Snd.sfx('cancelMenu'); onAns(choice >= 0 && choice === Q.a); onTime && onTime(choice < 0); next() }
+      if (left <= 0) { clearInterval(panel._tt); if (locked) return; locked = true; if (reveal) return timeUp(); onAns(choice >= 0 && choice === Q.a); onTime && onTime(choice < 0); next() }
     };
     panel._tt = setInterval(tick, 250); tick();
   }
@@ -879,7 +879,7 @@ SC.latihan = () => {
       onPick: (k, prev) => { pk = k; if (prev >= 0 && k !== prev && Math.random() < .7) S.d.line(pick(DN.change), pick(['hmph', 'smug'])) }, onAns: ok => {
       const tu = late; late = false; Stats.record(qs[i], ok); log.push({ Q: qs[i], ok, k: pk, tu }); tsum += performance.now() - tq; tn++; const had = good; sc += ok ? 1 : 0; ok ? (good++, bad = 0, mx = Math.max(mx, good)) : (bad++, good = 0, hb = Math.max(hb, bad)); const wb = wasBad; wasBad = !ok; ok ? cmb(true) : had >= 2 && lose();
       if (ok && good >= 3 && hb >= 2) cb = true;
-      marks[i] = ok ? 'ok' : 'bad'; $$('.qs i', S.panel)[i]?.classList.add(ok ? 'ok' : 'bad'); if (!tu) Snd.cue(ok ? 'ok' : 'bad');
+      marks[i] = ok ? 'ok' : 'bad'; $$('.qs i', S.panel)[i]?.classList.add(ok ? 'ok' : 'bad'); Snd.cue(ok ? 'ok' : 'bad');
       const g = ok ? (good === 3 || (C() ? good % 5 === 0 : good === 5) ? 'streak' : '') : tu && gap >= 2 && Math.random() < .7 ? 'time' : '', guest = g ? cameo('natsuki', g, good) : []; gap = guest.length ? 0 : gap + 1;   // tamu: momen penting saja, tidak berturut-turut
       if (ok) S.d.say([...guest, [DN.streakGood[good] ? pick(DN.streakGood[good]) : wb && Math.random() < .6 ? pick(DN.comeback) : pick(DN.praise), pick(['happy', 'smug'])], ...SL.lat('ok')]);   // tamu tampil duluan saat benar; saat salah, petunjuk tuan rumah dulu
       else S.d.say([[(tu ? pick(LIFE_SAY.timeUp) : bad >= 2 ? pick(DN.streakBad[Math.min(bad, 3)]) : qs[i].kind === 'tt' && Math.random() < .6 ? pick(DN.ttOops) : pick(DN.oops)) + ' ' + pick(DN.hintIntro) + ' ' + qs[i].hint, pick(['angry', 'hmph'])], ...guest, ...SL.lat('bad')]);
