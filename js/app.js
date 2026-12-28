@@ -964,6 +964,7 @@ const scare = () => new Promise(done => {
 /* EVALUASI (Monika) */
 SC.evaluasi = () => {
   const S = scaffold('evaluasi'), DM = D.monika, N = EVAL_N, best = () => evBest(); let qs, i, right, log, lastK, late, lives, lost;
+  S.panel.classList.add('evb');   // v104: soal ditampilkan di atas papan tulis (css)
   const bestTxt = () => best() == null ? 'Belum ada' : `${best() * 10} (${best()}/${N} benar)`;
   const begin = () => { if (!Story.on && Settings.data.scare !== false && !scareImg.src) scareImg.src = 'assets/img/jumpscare.webp'; activeQuiz = true; qs = shuffle(EVAL).slice(0, EVAL_N).map(c => ({ kind: 'mc', ...shuffleOpts(c) })); i = 0; right = 0; log = []; lives = 3; lost = late = false; Ach.hold = true; q() };
   const heartLoss = () => { const l = $('.lives', S.panel); l.children[lives]?.classList.add('brk'); l.classList.remove('hit'); void l.offsetWidth; l.classList.add('hit') };   // nyawa yang baru hilang bergetar di kepala soal berikutnya

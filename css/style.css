@@ -1582,3 +1582,16 @@ body:not(.m) .xmsg{margin-top:5px}
 /* v102: papan Kasus Nyata bisa digulir (roda mouse, seret batang gulir, atau geser jari) supaya bagian bawah tidak terpotong */
 .story .board.kz{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:auto;scrollbar-color:#ffe680 #0004}
 .m .story .board.kz{max-height:calc(100% - 58px);scrollbar-width:thin}
+/* v104: Evaluasi memakai papan tulis seperti Materi. Ukurannya tetap untuk semua soal dan berhenti di atas kotak dialog; soal menyatu dengan papan, pilihan jawaban tetap berkotak putih */
+.panel.evb:has(>.qhd){box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#ffe680 #0004;border:10px solid #b27a35;border-radius:12px;background:linear-gradient(135deg,#337453,#245c43 60%,#1f5039);box-shadow:0 0 0 4px var(--ink),inset 0 0 0 3px #8a5a2b,inset 0 0 40px rgba(0,0,0,.3);padding:12px 18px}
+body:not(.m) .panel.evb:has(>.qhd){left:344px;width:902px;height:424px}
+body:not(.m) .story .panel.evb:has(>.qhd){left:428px;width:828px;height:428px}
+.m .panel.evb:has(>.qhd){border-width:6px;padding:4px 8px}
+.panel.evb>.qq{background:none;border:0;box-shadow:none;color:#f4f4e8;font-family:"Segoe Print","Bradley Hand","Comic Sans MS",cursive;text-align:center;padding:8px 6px;margin-bottom:8px}
+/* gambar soal diperkecil supaya pilihan jawaban muat tanpa digulir */
+body:not(.m) .panel.evb .qv .circ{max-height:96px;width:auto}
+body:not(.m) .panel.evb .qv .tt th,body:not(.m) .panel.evb .qv .tt td{padding:0 14px;font-size:16px}
+.m .panel.evb>.qq{padding:2px 6px;margin-bottom:3px;font-size:16px}
+.m .panel.evb .qv{margin-bottom:2px}.m .panel.evb .qv .circ{max-height:62px;width:auto}.m .panel.evb .qo{gap:6px}.m .panel.evb .qo .opt{padding-top:3px;padding-bottom:3px}
+.m .panel.evb .qv .tt th,.m .panel.evb .qv .tt td{padding:0 8px;font-size:12px;line-height:1.1}
+body:not(.m) .story .panel.evb .qv .circ{max-height:66px}
