@@ -1461,7 +1461,7 @@ body:not(.m) .nav #nx{justify-self:end}
 .mpill:hover{transform:scale(1.18);border-color:var(--ink)}
 .mpill.done{background:#6fdc8c;border-color:var(--ink)}
 .mpill.cur{background:var(--pink);border-color:var(--ink);transform:scale(1.12)}
-.nav .qs.mqs{top:52px}
+.nav .qs.mqs{top:68px}
 .story .board{height:calc(100% - 78px)}
 .m .nav .qs.mqs{display:none}
 /* Fokus keyboard saklar SVG */
