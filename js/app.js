@@ -856,6 +856,7 @@ const starSnd = n => { for (let k = 0; k < n; k++) setTimeout(() => Snd.cue('sta
 /* LATIHAN (Natsuki) */
 SC.latihan = () => {
   const S = scaffold('latihan'), DN = D.natsuki, N = 8, W = () => mode === 'waktu', C = () => mode === 'berantai', lv = () => Math.floor(i / 4) + 1, bk = () => W() ? 'tkm_latihan_best_w' : 'tkm_latihan_best', best = () => store.get(bk(), 0);
+  S.panel.classList.add('evb');   // v105: Latihan juga memakai papan tulis (css)
   let qs, i, sc, good, bad, wasBad, mx, mode = 'santai', late = false, tout = 0, tq = 0, tsum = 0, tn = 0, marks = [], hb = 0, cb = false, gap = 9, log = [], pk = -1;   // log: tiap soal yang dijawab (untuk PEMBAHASAN); pk: pilihan terakhir pada soal berjalan; marks: hasil tiap soal (titik progres); hb/cb: lencana Bangkit; gap: jarak sejak tamu terakhir
   const begin = m => { activeQuiz = true; mode = m || mode; qs = C() ? [] : makeSet(N); i = 0; sc = 0; good = 0; bad = 0; wasBad = false; mx = 0; late = false; tout = 0; tsum = 0; tn = 0; marks = []; hb = 0; cb = false; gap = 9; log = []; Ach.hold = W() || C(); q() };
   const POOL = [[0, 1, 3, 11, 8], [2, 4, 13, 14, 12, 0, 1, 11], [5, 6, 10, 7, 9, 15, 2, 4], [5, 6, 7, 9, 10, 15, 12, 14]];   // Berantai: indeks QGEN per tingkat level

@@ -1595,3 +1595,9 @@ body:not(.m) .panel.evb .qv .tt th,body:not(.m) .panel.evb .qv .tt td{padding:0 
 .m .panel.evb .qv{margin-bottom:2px}.m .panel.evb .qv .circ{max-height:62px;width:auto}.m .panel.evb .qo{gap:6px}.m .panel.evb .qo .opt{padding-top:3px;padding-bottom:3px}
 .m .panel.evb .qv .tt th,.m .panel.evb .qv .tt td{padding:0 8px;font-size:12px;line-height:1.1}
 body:not(.m) .story .panel.evb .qv .circ{max-height:66px}
+/* v105: papan tulis juga di Latihan. Baris waktu menyatu dengan papan, isi soal dirapatkan supaya muat tanpa digulir */
+.panel.evb>.qhd:has(.twrap){position:static;background:none;border:0;box-shadow:none;padding:0;margin-bottom:4px}
+body:not(.m) .panel.evb .matchq{gap:4px 14px}
+body:not(.m) .panel.evb .ttq .tt .cell{padding-top:0;padding-bottom:0}
+body:not(.m) .panel.evb .qf{margin-top:6px}
+body:not(.m) .panel.evb .qo.ledq{gap:5px}
