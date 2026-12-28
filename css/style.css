@@ -1579,3 +1579,6 @@ body:not(.m) .xmsg{margin-top:5px}
 .gbox{display:grid;justify-items:center;gap:10px;background:#fff;border:5px solid #f7a1c4;border-radius:18px;padding:18px 40px;font-size:22px;text-align:center;color:#5b2a3a;animation:popin .38s var(--ease)}
 .gbox svg{width:220px;height:auto}
 .m .gbox{gap:4px;padding:8px 22px;font-size:17px}.m .gbox svg{width:130px}
+/* v102: papan Kasus Nyata bisa digulir (roda mouse, seret batang gulir, atau geser jari) supaya bagian bawah tidak terpotong */
+.story .board.kz{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:auto;scrollbar-color:#ffe680 #0004}
+.m .story .board.kz{max-height:calc(100% - 58px);scrollbar-width:thin}
