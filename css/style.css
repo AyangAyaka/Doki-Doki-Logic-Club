@@ -1601,3 +1601,12 @@ body:not(.m) .panel.evb .matchq{gap:4px 14px}
 body:not(.m) .panel.evb .ttq .tt .cell{padding-top:0;padding-bottom:0}
 body:not(.m) .panel.evb .qf{margin-top:6px}
 body:not(.m) .panel.evb .qo.ledq{gap:5px}
+/* v106: PEMBAHASAN memakai papan tulis. Isi menyatu dengan papan, gambar rangkaian dan tombol tetap berkotak putih */
+.startcard.rv{border:10px solid #b27a35;border-radius:12px;background:linear-gradient(135deg,#337453,#245c43 60%,#1f5039);box-shadow:0 0 0 4px var(--ink),inset 0 0 0 3px #8a5a2b,inset 0 0 40px rgba(0,0,0,.3)}
+.m .startcard.rv{border-width:6px}
+.startcard.sc.rv h2{background:none;color:#f4f4e8;-webkit-text-stroke:0;text-shadow:none;font-family:"Segoe Print","Bradley Hand","Comic Sans MS",cursive}
+.startcard.sc.rv h2::before,.startcard.sc.rv h2::after{display:none}
+.rv .rvl{color:#f4f4e8;scrollbar-color:#ffe680 #0004}
+.rv .rvl details,.rv .rvl details.ok,.rv .rvl details.bad{background:none;border:0;border-bottom:2px dashed #f4f4e855;border-radius:0}
+.rv .rvl details.ok summary{color:#b8f5c4}.rv .rvl details.bad summary{color:#ffc4ce}
+.rv .rvl .card{color:var(--ink)}
