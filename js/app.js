@@ -1100,6 +1100,9 @@ document.addEventListener('pointermove', e => {
     if (e.key === 'm' || e.key === 'M') $('#mute').click();
   });
   const btn = $('#startBtn'), msg = $('#loadmsg');
+  if (!Full.ok) $('#fsh').textContent = 'Miringkan HP ke samping sebelum mulai.';
+  // v108: tombol MULAI dan tombol di menu memanggil layar penuh (juga bila pemain sempat keluar dari layar penuh)
+  document.addEventListener('click', e => { if (e.target.closest('#startBtn, #menu button')) Full.auto() }, true);
   try {
     together = new Actor(await loadAtlas('assets/img/dokitogether'), { t: { name: 'Doki together club monika', fps: 12, loop: true } });
     await Snd.preload();   // SFX didecode sebelum tombol MULAI aktif

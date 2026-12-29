@@ -7,6 +7,7 @@
   "scope": "./",
   "id": "./",
   "display": "standalone",
+  "orientation": "landscape",
   "background_color": "#1b1030",
   "theme_color": "#0e2416",
   "categories": ["education", "games"],

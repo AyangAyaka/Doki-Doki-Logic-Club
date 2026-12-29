@@ -15,6 +15,12 @@ Snd.mv = clamp01(+Settings.data.music); Snd.sv = clamp01(+Settings.data.sfx); Sn
 const Full = {
   get ok() { const d = document; return !!(d.fullscreenEnabled || d.webkitFullscreenEnabled) },
   get on() { const d = document; return !!(d.fullscreenElement || d.webkitFullscreenElement) },
+  // v108: di HP (layar sentuh) ketukan tombol membuka layar penuh lalu mengunci posisi mendatar, supaya layarnya benar-benar berputar
+  async auto() {
+    if (!this.ok || !matchMedia('(pointer:coarse)').matches) return;
+    await this.set(true);
+    try { if (this.on) await screen.orientation.lock('landscape') } catch (err) { }
+  },
   async set(v) {
     const d = document, e = d.documentElement;
     try { if (v && !this.on) await (e.requestFullscreen || e.webkitRequestFullscreen).call(e); else if (!v && this.on) await (d.exitFullscreen || d.webkitExitFullscreen).call(d) } catch (err) { }

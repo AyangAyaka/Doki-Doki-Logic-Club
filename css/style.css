@@ -1620,3 +1620,6 @@ body:not(.m) .story .panel.simb #sgo{display:block;margin:6px auto 0;font-size:2
 body:not(.m) .story .panel.simb:has(#sgo) .tab{min-height:0;padding-top:6px;padding-bottom:6px}
 body:not(.m) .story .panel.simb:has(#sgo) .tabs{margin-bottom:8px}
 body:not(.m) .story .panel.simb:has(#sgo) .sbar{margin:0;padding:0}
+/* v108: petunjuk layar penuh di layar awal, hanya untuk HP */
+#fsh{display:none;font-weight:800;font-size:16px;color:var(--ink);margin:14px 0 0}
+@media (pointer:coarse){#fsh{display:block}}
