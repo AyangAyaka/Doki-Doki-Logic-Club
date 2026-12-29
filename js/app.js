@@ -668,6 +668,7 @@ SC.materi = () => {
 /* SIMULASI (Yuri) */
 SC.simulasi = () => {
   const S = scaffold('simulasi'), DY = D.yuri; let g = 'AND', togg = 0; const v = [0, 0], visited = new Set(), combos = {}, full = new Set(), touched = new Set();
+  S.panel.classList.add('simb');   // v107: papan tulis di belakang Simulasi Dasar (css)
   // Mode Cerita: gerbang terbuka satu per satu menurut urutan GL. Mengubah input gerbang yang terbuka paling akhir membuka gerbang berikutnya, dan cerita lanjut setelah ketujuhnya terbuka. Simulasi mandiri: semua gerbang langsung terbuka.
   let open = Story.on ? 1 : GL.length;
   const met = () => open === GL.length;

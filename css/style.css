@@ -1610,3 +1610,13 @@ body:not(.m) .panel.evb .qo.ledq{gap:5px}
 .rv .rvl details,.rv .rvl details.ok,.rv .rvl details.bad{background:none;border:0;border-bottom:2px dashed #f4f4e855;border-radius:0}
 .rv .rvl details.ok summary{color:#b8f5c4}.rv .rvl details.bad summary{color:#ffc4ce}
 .rv .rvl .card{color:var(--ink)}
+/* v107: papan tulis di belakang Simulasi Dasar. Kotak putih tombol, rangkaian, dan tabel tetap ada */
+.panel.simb{box-sizing:border-box;border:10px solid #b27a35;border-radius:12px;background:linear-gradient(135deg,#337453,#245c43 60%,#1f5039);box-shadow:0 0 0 4px var(--ink),inset 0 0 0 3px #8a5a2b,inset 0 0 40px rgba(0,0,0,.3);padding:8px 10px;scrollbar-color:#ffe680 #0004}
+body:not(.m) .panel.simb{left:320px;top:58px;width:950px;height:416px}
+body:not(.m) .story .panel.simb{left:424px;width:840px;height:432px}
+.m .panel.simb{border-width:6px;padding:4px}
+body:not(.m) .story .panel.simb:has(#sgo) .sim .card.big svg{max-height:154px;max-width:100%}
+body:not(.m) .story .panel.simb #sgo{display:block;margin:6px auto 0;font-size:20px;padding:4px 18px}
+body:not(.m) .story .panel.simb:has(#sgo) .tab{min-height:0;padding-top:6px;padding-bottom:6px}
+body:not(.m) .story .panel.simb:has(#sgo) .tabs{margin-bottom:8px}
+body:not(.m) .story .panel.simb:has(#sgo) .sbar{margin:0;padding:0}
