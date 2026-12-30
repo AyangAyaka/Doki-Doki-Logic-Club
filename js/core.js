@@ -183,7 +183,7 @@ class Dialogue {
     el.style.setProperty('--tc', ch.cfg.dk);
     el.innerHTML = `<canvas class="box"></canvas><div class="dctrl" role="toolbar" aria-label="Kontrol dialog"><button type="button" class="dbtn" data-act="log" title="Riwayat dialog (L)">RIWAYAT</button><button type="button" class="dbtn" data-act="auto" title="Jalan otomatis (O)" aria-pressed="false">AUTO</button><button type="button" class="dbtn" data-act="skip" title="Lewati dialog">SKIP</button></div><div class="tx"><span class="r"></span><span class="h"></span></div><div class="nx">▼</div>`;
     this.tx = $('.tx', el); this.r = $('.r', el); this.hd = $('.h', el); this.nx = $('.nx', el);
-    loadAtlas('assets/img/Text_Boxes').then(at => { if (this.dead) return; this.at = at; this.f = at.list.find(x => x.n === BOX[this.ch.key]); this.paint() });
+    loadAtlas('assets/img/Text_Boxes').then(at => { if (this.dead) return; this.at = at; this.f = at.list.find(x => x.n === BOX[this.ch.key]); this.paint(); new ResizeObserver(() => this.paint()).observe($('.box', this.el)) });
     this.onLayout = () => this.fit(); addEventListener('layoutchange', this.onLayout);
     el.onclick = () => this.advance(); Dialogue.cur = this;   // v78: dialog yang sedang aktif, dipakai ketuk-di-mana-saja Mode Cerita (story.js)
     $('.dctrl', el).onclick = e => {
@@ -216,7 +216,12 @@ class Dialogue {
   }
   paint() {   // kotak dialog digambar apa adanya dari atlas
     const f = this.f, c = $('.box', this.el); if (!f || !c) return;
-    c.width = f.w; c.height = f.h; c.getContext('2d').drawImage(this.at.img, f.x, f.y, f.w, f.h, 0, 0, f.w, f.h);
+    // v110: kotak yang dibuat lebih lebar (HP) digambar tiga bagian, supaya label nama tidak ikut melar; hanya bagian tengah yang direntangkan
+    let w = c.clientHeight ? Math.round(f.h * c.clientWidth / c.clientHeight) : f.w;
+    if (Math.abs(w - f.w) < f.w * .02 || w < f.w) w = f.w;
+    const L = Math.round(f.w * .4), R = Math.round(f.w * .08), g = (c.width = w, c.height = f.h, c.getContext('2d'));
+    const cut = (sx, sw, dx, dw) => g.drawImage(this.at.img, f.x + sx, f.y, sw, f.h, dx, 0, dw, f.h);
+    cut(0, L, 0, L); cut(L, f.w - L - R, L, w - L - R); cut(f.w - R, R, w - R, R);
   }
   say(lines, onDone) { clearTimeout(this._autoTo); this.q = lines.map(l => typeof l === 'string' ? [l] : l); this.onDone = onDone; const sb = $('[data-act=skip]', this.el); if (sb) sb.disabled = false; this.next() }
   line(t, e) { this.say([[t, e]]) }

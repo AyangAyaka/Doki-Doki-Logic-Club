@@ -1664,7 +1664,7 @@ body:not(.m) .story .panel.simb:has(#sgo) .sbar{margin:0;padding:0}
 .m .panel.evb .mk svg{height:44px}
 .m .panel.evb .mn{font-size:23px}
 .m .panel.evb #ck,.m .panel.evb #chk,.m .panel.evb #dchk,.m .panel.evb #lchk,.m .panel.evb #qn{font-size:21px;padding:8px 20px}
-.m .panel.evb .qo:has(>.opt:nth-child(5)) .opt{font-size:22px;padding:5px 8px}
+.m .panel.evb .qo:has(>.opt:nth-child(5)) .opt{font-size:21px;line-height:1.15;padding:3px 6px}
 .m .panel.evb:has(.matchq)>.qq{font-size:22px;padding:2px 8px;margin-bottom:3px}
 .m .panel.evb .matchq .mk,.m .panel.evb .matchq .mn{min-height:38px}
 .m .panel.evb .matchq .mk svg{height:34px}
@@ -1691,3 +1691,14 @@ body:not(.m) .story .panel.simb:has(#sgo) .sbar{margin:0;padding:0}
 .m .panel.simb:has(#sgo) .sim .card.big .gate{max-height:120px}
 .m .panel.simb:has(#sgo)>.sbar{margin:4px 0 0;padding:0}
 .m .panel.simb #sgo{font-size:19px;padding:4px 18px}
+/* v110: khusus HP. Potrait Mode Cerita setinggi papan sampai kotak dialog; kartu pilihan Simulasi dibuat tinggi; gambar soal diperbesar (lebar bawaan svg ditimpa) */
+.m .pt{top:40px;bottom:123px;height:auto}
+.m .pt img{width:250px;height:250px}
+.m .pt[data-k=natsuki] img{width:268px;height:268px}.m .pt[data-k=monika] img{width:226px;height:226px}
+.m:not(.p) .pick{width:min(640px,calc(100% - 24px));top:55%;gap:24px}
+.m:not(.p) .pickc{justify-content:center;min-height:310px;gap:14px}
+.m:not(.p) .pkic{width:220px;height:110px}
+.m:not(.p) .pickc b{font-size:32px}.m:not(.p) .pickc em{font-size:17px;padding:6px 26px}
+.m .panel.evb:has(>.qv>*):has(>.qo){grid-template-columns:450px minmax(0,1fr)}
+.m .panel.evb .qv>.card{width:100%;box-sizing:border-box;padding:4px 8px}
+.m .panel.evb .qv>.card>svg.circ{display:block;width:100%!important;max-width:100%;height:auto;max-height:205px!important}
