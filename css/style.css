@@ -1620,6 +1620,74 @@ body:not(.m) .story .panel.simb #sgo{display:block;margin:6px auto 0;font-size:2
 body:not(.m) .story .panel.simb:has(#sgo) .tab{min-height:0;padding-top:6px;padding-bottom:6px}
 body:not(.m) .story .panel.simb:has(#sgo) .tabs{margin-bottom:8px}
 body:not(.m) .story .panel.simb:has(#sgo) .sbar{margin:0;padding:0}
-/* v108: petunjuk layar penuh di layar awal, hanya untuk HP */
-#fsh{display:none;font-weight:800;font-size:16px;color:var(--ink);margin:14px 0 0}
-@media (pointer:coarse){#fsh{display:block}}
+/* v109: khusus HP. Layar awal hanya judul dan tombol MULAI; kotak dialog selebar papan dan lebih pendek; tulisan di papan diperbesar; tabel kebenaran dipersempit supaya gambar gerbang lebih besar */
+.m .rdy,.m #startBtn:not(:disabled)~.rdy,.m #startBtn:not(:disabled)~.lbar{display:none}
+.m #scene:not(.narr) .dlg{left:190px;right:8px;width:auto;max-width:none;aspect-ratio:auto;height:112px}
+.m #scene:not(.narr) .panel,.m #scene:not(.narr) .story .panel{height:calc((100% - 40px - 122px)/var(--pz))}
+.m .board,.m .panel.evb>.qq,.m .startcard.sc.rv h2{font-family:inherit}
+.m .board .bt,.m .story .board .bt{font-size:32px}
+.m .board .bb,.m .story .board .bb{font-size:26px;line-height:1.35}
+.m .story .board.kz{max-height:calc(100% - 58px)}
+.m .story .board.kz .bt{font-size:26px}.m .story .board.kz .bb{font-size:20px}
+.m .panel.evb>.qq{font-size:27px;line-height:1.25;padding:6px 8px;margin:0 0 6px}
+.m .panel.evb>.qhd .qh{font-size:18px}
+.m .panel.evb .qo{gap:10px}
+.m .panel.evb .qo .opt{font-size:25px;padding:9px 10px}
+.m .panel.evb .qv .circ{max-height:88px;width:auto;max-width:100%}
+.m .panel.evb .qv .tt th,.m .panel.evb .qv .tt td,.m .panel.evb .qo .tt th,.m .panel.evb .qo .tt td{font-size:19px;line-height:1.2;padding:1px 16px}
+.m .rvl .rve,.m .rvl details{font-size:20px}
+.m .panel.simb{display:flex;flex-direction:column}
+.m .panel.simb>.tabs .tab{font-size:19px;padding:10px 0}
+.m .panel.simb>.sim{flex:1 0 auto}
+.m:not(.p) .panel.simb .sim .card.big{flex:1 1 0;display:flex;flex-direction:column;justify-content:center}
+.m:not(.p) .panel.simb .sim .card:last-child{flex:0 0 290px;flex-direction:column;flex-wrap:nowrap}
+.m:not(.p) .panel.simb .sim .card:last-child::before{flex:none;font-size:15px}
+.m .panel.simb .sim .card.big .gate{width:100%;max-width:600px;max-height:200px}
+.m .panel.simb .sim .tt th,.m .panel.simb .sim .tt td{font-size:21px;padding:1px 20px}
+.m .panel.simb .sim .fm{font-size:21px}
+.m .panel.simb .schips span{font-size:19px}
+.m .panel.simb .tip{font-size:15px}
+.m .panel.simb #sgo{display:block;margin:6px auto 0}
+.m .panel.simb:has(#sgo) .sim .card.big .gate{max-height:150px}
+.m #scene:not(.narr) .tx{top:34%;height:56%}
+/* soal bergambar di HP: gambar di kiri, pilihan di kanan, supaya keduanya besar */
+.m .panel.evb:has(>.qv>*):has(>.qo){display:grid;grid-template-columns:360px minmax(0,1fr);column-gap:14px;align-content:start;align-items:center}
+.m .panel.evb:has(>.qv>*):has(>.qo)>*{grid-column:1/-1}
+.m .panel.evb:has(>.qv>*):has(>.qo)>.qv{grid-column:1;text-align:center}
+.m .panel.evb:has(>.qv>*):has(>.qo)>.qo{grid-column:2}
+.m .panel.evb:has(>.qv>*):has(>.qo)>.qv .card{display:inline-block}
+.m .panel.evb:has(>.qv>*):has(>.qo)>.qv .circ{max-height:170px;width:340px;max-width:100%}
+.m .panel.evb .qo.detq .opt{font-size:22px}
+.m .panel.evb .lsw{font-size:22px;min-width:160px;padding:10px 14px}
+.m .panel.evb .ledc svg{max-height:150px;min-height:120px}
+.m .panel.evb .mk,.m .panel.evb .mn{min-height:46px}
+.m .panel.evb .mk svg{height:44px}
+.m .panel.evb .mn{font-size:23px}
+.m .panel.evb #ck,.m .panel.evb #chk,.m .panel.evb #dchk,.m .panel.evb #lchk,.m .panel.evb #qn{font-size:21px;padding:8px 20px}
+.m .panel.evb .qo:has(>.opt:nth-child(5)) .opt{font-size:22px;padding:5px 8px}
+.m .panel.evb:has(.matchq)>.qq{font-size:22px;padding:2px 8px;margin-bottom:3px}
+.m .panel.evb .matchq .mk,.m .panel.evb .matchq .mn{min-height:38px}
+.m .panel.evb .matchq .mk svg{height:34px}
+.m .panel.evb .matchq .mcol{gap:5px}
+.m .panel.evb .matchq .mn{font-size:20px}
+/* halaman gerbang di Materi: gambar dan penjelasan di kiri, tabel dan rumus di kanan */
+.m .board .gb{grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center}
+.m .board .gb .gl>.card{grid-area:1/1/2/2}
+.m .board .gb .gr>.card{grid-area:1/2/2/3}
+.m .board .gb .gl>p{grid-area:2/1/3/2}
+.m .board .gb .gr>.fm{grid-area:2/2/3/3;justify-self:center}
+.m .board .gb .card{padding-top:3px;padding-bottom:3px}
+.m .board .gb .card .gate{max-width:270px}
+.m .board .gb .fm{font-size:21px;padding:6px 12px 2px}
+.m .board .gb .tt{font-size:17px;line-height:1.15}
+.m .startcard.rv{width:min(900px,99%);padding:6px 12px}
+.m .startcard.sc.rv h2{font-size:28px;padding:0;margin-bottom:6px}
+.m .rv .rvl{max-height:230px}
+.m .rv .rvl .card .gate,.m .rv .rvl .card svg{max-height:110px;width:auto;max-width:100%}
+.m .panel.simb:has(#sgo)>.tabs{margin-bottom:5px}
+.m .panel.simb:has(#sgo)>.tabs .tab{padding:5px 0}
+.m .panel.simb:has(#sgo) .sim .tt th,.m .panel.simb:has(#sgo) .sim .tt td{font-size:17px;line-height:1.15;padding:0 18px}
+.m .panel.simb:has(#sgo) .sim .fm{font-size:18px;padding:5px 12px 2px}
+.m .panel.simb:has(#sgo) .sim .card.big .gate{max-height:120px}
+.m .panel.simb:has(#sgo)>.sbar{margin:4px 0 0;padding:0}
+.m .panel.simb #sgo{font-size:19px;padding:4px 18px}
