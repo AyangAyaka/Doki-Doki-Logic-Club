@@ -1702,3 +1702,13 @@ body:not(.m) .story .panel.simb:has(#sgo) .sbar{margin:0;padding:0}
 .m .panel.evb:has(>.qv>*):has(>.qo){grid-template-columns:450px minmax(0,1fr)}
 .m .panel.evb .qv>.card{width:100%;box-sizing:border-box;padding:4px 8px}
 .m .panel.evb .qv>.card>svg.circ{display:block;width:100%!important;max-width:100%;height:auto;max-height:205px!important}
+/* v111: khusus HP. Potrait setinggi layar, karakter cerita diturunkan sampai kakinya tertutup kotak dialog, tombol lanjut cerita pindah ke atas kotak dialog, tabel kebenaran soal diperbesar */
+.m .pt{bottom:4px}
+.m .pt img{width:292px;height:292px}
+.m .pt[data-k=natsuki] img{width:300px;height:300px}.m .pt[data-k=monika] img{width:268px;height:268px}
+.m .nar{--ks:.42;--by:30px}
+.m .narr>.ngo{top:auto;bottom:172px;right:calc((100% - 580px)/2)}
+.m .panel.evb .qv .tt th,.m .panel.evb .qv .tt td,.m .panel.evb .qo .tt th,.m .panel.evb .qo .tt td{font-size:25px;line-height:1.05;padding:0 22px}
+.m .panel.evb .qo.ttq .tt th,.m .panel.evb .qo.ttq .tt td{font-size:27px;line-height:1.2;padding:0 22px}
+.m .panel.evb .qo.ttq .tt .cell{font-size:24px;padding-top:0;padding-bottom:0}
+.m .panel.evb .qv>.card:has(>.tt){padding:0;margin:0}
