@@ -1,3 +1,6 @@
+/* v112: Kalam = pengganti Segoe Print di HP (Android tidak punya Segoe Print) */
+@font-face{font-family:Kalam;src:url(../assets/fonts/kalam.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Kalam;src:url(../assets/fonts/kalam-bold.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:Anton;src:url(../assets/fonts/anton.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Nunito;src:url(../assets/fonts/nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
 /* Token warna. Nilai di :root sama dengan warna sebelum v67 (tema Pink). Tema Biru Muda, tema Hijau, dan tema Ungu menimpa token yang sama lewat atribut data-theme pada elemen html; atribut dipasang oleh index.html dan js/settings.js. Warna karakter, kartu bab Cerita, dan warna makna (benar, salah) sengaja tidak ikut tema. */
@@ -44,7 +47,7 @@ h1,h2{margin:0;font-family:Anton,Impact,"Arial Black",sans-serif;letter-spacing:
 .cw{position:absolute;left:10px;bottom:30px;z-index:2}
 .panel{position:absolute;left:340px;top:62px;width:910px;height:362px;z-index:3}
 /* papan tulis */
-.board{color:#f4f4e8;font-family:"Segoe Print","Bradley Hand","Comic Sans MS",cursive;overflow:hidden}
+.board{color:#f4f4e8;font-family:"Segoe Print",Kalam,"Bradley Hand","Comic Sans MS",cursive;overflow:hidden}
 .bt{font-weight:bold}
 .bb{line-height:1.3}.bb ul{margin:4px 0;padding-left:26px}.bb p{margin:6px 0}
 .gl{flex:1}.gl p{margin:6px 0 0}.gr{text-align:center}.gb .tt{font-size:16px}.gb .tt th,.gb .tt td{padding:1px 14px}.gb .fm{margin:4px 0 0}
@@ -1624,7 +1627,7 @@ body:not(.m) .story .panel.simb:has(#sgo) .sbar{margin:0;padding:0}
 .m .rdy,.m #startBtn:not(:disabled)~.rdy,.m #startBtn:not(:disabled)~.lbar{display:none}
 .m #scene:not(.narr) .dlg{left:190px;right:8px;width:auto;max-width:none;aspect-ratio:auto;height:112px}
 .m #scene:not(.narr) .panel,.m #scene:not(.narr) .story .panel{height:calc((100% - 40px - 122px)/var(--pz))}
-.m .board,.m .panel.evb>.qq,.m .startcard.sc.rv h2{font-family:inherit}
+.m .board.kz,.m .panel.evb>.qq,.m .startcard.sc.rv h2{font-family:inherit}
 .m .board .bt,.m .story .board .bt{font-size:32px}
 .m .board .bb,.m .story .board .bb{font-size:26px;line-height:1.35}
 .m .story .board.kz{max-height:calc(100% - 58px)}
@@ -1712,3 +1715,5 @@ body:not(.m) .story .panel.simb:has(#sgo) .sbar{margin:0;padding:0}
 .m .panel.evb .qo.ttq .tt th,.m .panel.evb .qo.ttq .tt td{font-size:27px;line-height:1.2;padding:0 22px}
 .m .panel.evb .qo.ttq .tt .cell{font-size:24px;padding-top:0;padding-bottom:0}
 .m .panel.evb .qv>.card:has(>.tt){padding:0;margin:0}
+.m .board:not(.kz) .bb,.m .story .board:not(.kz) .bb{line-height:1.2}
+.m .board:not(.kz) .gb p{margin-top:0;font-size:23px;line-height:1.15}
