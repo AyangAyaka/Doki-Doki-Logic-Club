@@ -1717,3 +1717,11 @@ body:not(.m) .story .panel.simb:has(#sgo) .sbar{margin:0;padding:0}
 .m .panel.evb .qv>.card:has(>.tt){padding:0;margin:0}
 .m .board:not(.kz) .bb,.m .story .board:not(.kz) .bb{line-height:1.2}
 .m .board:not(.kz) .gb p{margin-top:0;font-size:23px;line-height:1.15}
+/* v113: khusus HP. Soal cocokkan simbol: kotak dan gambar diperbesar selebar papan */
+.m:not(.p) .panel.evb .matchq{width:100%;max-width:none;gap:6px 14px;position:relative}
+.m:not(.p) .panel.evb .matchq .mk,.m:not(.p) .panel.evb .matchq .mn{min-height:0;height:56px;padding:0;margin:0}
+.m:not(.p) .panel.evb .matchq .mk svg{height:52px;width:auto!important;max-width:100%}
+.m:not(.p) .panel.evb .matchq .mn{font-size:30px}
+.m:not(.p) .panel.evb .matchq .mk .card{padding:0;margin:0;border:0;box-shadow:none;background:none}
+.m:not(.p) .panel.evb .matchq .mk svg{display:block;margin:0 auto}
+.m:not(.p) .panel.evb .matchq .mst{position:absolute;right:0;bottom:-21px;font-size:13px;padding:1px 10px;margin:0}
