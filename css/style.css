@@ -1725,3 +1725,7 @@ body:not(.m) .story .panel.simb:has(#sgo) .sbar{margin:0;padding:0}
 .m:not(.p) .panel.evb .matchq .mk .card{padding:0;margin:0;border:0;box-shadow:none;background:none}
 .m:not(.p) .panel.evb .matchq .mk svg{display:block;margin:0 auto}
 .m:not(.p) .panel.evb .matchq .mst{position:absolute;right:0;bottom:-21px;font-size:13px;padding:1px 10px;margin:0}
+/* v114: kursor panah hijau, hanya untuk perangkat bermouse. Kolom teks tetap memakai kursor bawaan. Angka 3 1 = titik klik di ujung panah */
+@media (pointer:fine){
+*:not(input,textarea){cursor:url(../assets/img/cursor.png) 3 1,auto!important;cursor:-webkit-image-set(url(../assets/img/cursor.png) 1x,url(../assets/img/cursor-2x.png) 2x) 3 1,auto!important}
+}
