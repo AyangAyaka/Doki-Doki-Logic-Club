@@ -1527,10 +1527,6 @@ body:not(.m) .nav #nx{justify-self:end}
 .kgrp li{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:700;color:var(--ink)}
 .kgrp kbd{font:800 11.5px Nunito,sans-serif;background:var(--soft);color:var(--ink);border:2px solid var(--ink);border-radius:6px;padding:1px 6px;box-shadow:0 2px 0 var(--ink);white-space:nowrap}
 .m .kgrid{grid-template-columns:1fr;padding:8px 10px;gap:6px}.m .kgrp{padding:7px 10px;border-width:2px}.m .kgrp b{font-size:15px}.m .kgrp li{font-size:12px}
-:root[data-theme=green] :is(.seg .btn.on,.dbtn.on,.xmini.on,.contstory,.nav .fcgo,.st.done i,.qo .tt th,.qv .tt th,.combo:not(.hot):not(.lost)),
-:root[data-theme=purple] :is(.seg .btn.on,.dbtn.on,.xmini.on,.contstory,.nav .fcgo,.st.done i,.qo .tt th,.qv .tt th,.combo:not(.hot):not(.lost)){
-  text-shadow:0 1px 2px var(--ink),0 0 1px var(--ink);
-}
 body:not(.m) .xside{gap:8px}
 body:not(.m) .xcard{padding:7px 12px}
 body:not(.m) .xex{line-height:1.45;padding:3px 8px;margin-top:5px}
