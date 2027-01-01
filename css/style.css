@@ -1527,10 +1527,6 @@ body:not(.m) .nav #nx{justify-self:end}
 .kgrp li{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:700;color:var(--ink)}
 .kgrp kbd{font:800 11.5px Nunito,sans-serif;background:var(--soft);color:var(--ink);border:2px solid var(--ink);border-radius:6px;padding:1px 6px;box-shadow:0 2px 0 var(--ink);white-space:nowrap}
 .m .kgrid{grid-template-columns:1fr;padding:8px 10px;gap:6px}.m .kgrp{padding:7px 10px;border-width:2px}.m .kgrp b{font-size:15px}.m .kgrp li{font-size:12px}
-:root[data-theme=green] :is(.seg .btn.on,.dbtn.on,.xmini.on,.contstory,.nav .fcgo,.st.done i,.qo .tt th,.qv .tt th,.combo:not(.hot):not(.lost)),
-:root[data-theme=purple] :is(.seg .btn.on,.dbtn.on,.xmini.on,.contstory,.nav .fcgo,.st.done i,.qo .tt th,.qv .tt th,.combo:not(.hot):not(.lost)){
-  text-shadow:0 1px 2px var(--ink),0 0 1px var(--ink);
-}
 body:not(.m) .xside{gap:8px}
 body:not(.m) .xcard{padding:7px 12px}
 body:not(.m) .xex{line-height:1.45;padding:3px 8px;margin-top:5px}
@@ -1725,3 +1721,14 @@ body:not(.m) .story .panel.simb:has(#sgo) .sbar{margin:0;padding:0}
 .m:not(.p) .panel.evb .matchq .mk .card{padding:0;margin:0;border:0;box-shadow:none;background:none}
 .m:not(.p) .panel.evb .matchq .mk svg{display:block;margin:0 auto}
 .m:not(.p) .panel.evb .matchq .mst{position:absolute;right:0;bottom:-21px;font-size:13px;padding:1px 10px;margin:0}
+/* v115: kursor panah, hanya untuk perangkat bermouse. Warna mengikuti karakter yang bicara, mengecil saat ditekan, bertanda silang di tombol mati.
+   Kolom teks tetap memakai kursor bawaan. Angka 3 1 = titik klik di ujung panah */
+@media (pointer:fine){
+:root{--cur:-webkit-image-set(url(../assets/img/cursor.png) 1x,url(../assets/img/cursor-2x.png) 2x) 3 1;--curp:-webkit-image-set(url(../assets/img/cur-monika-press.png) 1x,url(../assets/img/cur-monika-press-2x.png) 2x) 3 1}
+:root[data-ch=sayori]{--cur:-webkit-image-set(url(../assets/img/cur-sayori.png) 1x,url(../assets/img/cur-sayori-2x.png) 2x) 3 1;--curp:-webkit-image-set(url(../assets/img/cur-sayori-press.png) 1x,url(../assets/img/cur-sayori-press-2x.png) 2x) 3 1}
+:root[data-ch=natsuki]{--cur:-webkit-image-set(url(../assets/img/cur-natsuki.png) 1x,url(../assets/img/cur-natsuki-2x.png) 2x) 3 1;--curp:-webkit-image-set(url(../assets/img/cur-natsuki-press.png) 1x,url(../assets/img/cur-natsuki-press-2x.png) 2x) 3 1}
+:root[data-ch=yuri]{--cur:-webkit-image-set(url(../assets/img/cur-yuri.png) 1x,url(../assets/img/cur-yuri-2x.png) 2x) 3 1;--curp:-webkit-image-set(url(../assets/img/cur-yuri-press.png) 1x,url(../assets/img/cur-yuri-press-2x.png) 2x) 3 1}
+*:not(textarea,input:not([type=range],[type=checkbox],[type=radio],[type=button],[type=submit])){cursor:var(--cur),auto!important}
+*:not(textarea,input:not([type=range],[type=checkbox],[type=radio],[type=button],[type=submit])):active{cursor:var(--curp),auto!important}
+:is(:disabled,.lock,[aria-disabled=true]):is(:disabled,.lock,[aria-disabled=true]),:is(:disabled,.lock,[aria-disabled=true]):is(:disabled,.lock,[aria-disabled=true]) *,:is(:disabled,.lock,[aria-disabled=true]):is(:disabled,.lock,[aria-disabled=true]):active,:is(:disabled,.lock,[aria-disabled=true]):is(:disabled,.lock,[aria-disabled=true]):active *{cursor:-webkit-image-set(url(../assets/img/cur-off.png) 1x,url(../assets/img/cur-off-2x.png) 2x) 3 1,not-allowed!important}
+}

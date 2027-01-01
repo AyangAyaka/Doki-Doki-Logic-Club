@@ -180,10 +180,13 @@ class Dialogue {
   constructor(el, ch, cast = null) { // cast (Mode Cerita): { sayori, yuri, natsuki, monika } -> beberapa pembicara; baris dialog boleh [teks, ekspresi, siapa]
     this.el = el; this.ch = ch; this.cast = cast; this.base = ch.key; this.q = []; this.typing = false;
     this.log = []; this.auto = false; this._autoTo = null;
-    el.style.setProperty('--tc', ch.cfg.dk);
+
+    el.style.setProperty('--tc', ch.cfg.dk); document.documentElement.dataset.ch = ch.key;   // v115: warna kursor ikut karakter
     el.innerHTML = `<canvas class="box"></canvas><div class="dctrl" role="toolbar" aria-label="Kontrol dialog"><button type="button" class="dbtn" data-act="log" title="Riwayat dialog (L)">RIWAYAT</button><button type="button" class="dbtn" data-act="auto" title="Jalan otomatis (O)" aria-pressed="false">AUTO</button><button type="button" class="dbtn" data-act="skip" title="Lewati dialog">SKIP</button></div><div class="tx"><span class="txi"><span class="r"></span><span class="h"></span></span></div><div class="nx">▼</div>`;
     this.tx = $('.tx', el); this.txi = $('.txi', el); this.r = $('.r', el); this.hd = $('.h', el); this.nx = $('.nx', el);
     loadAtlas('assets/img/Text_Boxes').then(at => { if (this.dead) return; this.at = at; this.f = at.list.find(x => x.n === BOX[this.ch.key]); this.paint(); this.ro = new ResizeObserver(() => { if (this.dead) return; this.paint(); if (this.shown) this.fit() }); this.ro.observe($('.box', this.el)) });
+
+
     this.onLayout = () => this.fit(); addEventListener('layoutchange', this.onLayout);
     el.onclick = () => this.advance(); Dialogue.cur = this;   // v78: dialog yang sedang aktif, dipakai ketuk-di-mana-saja Mode Cerita (story.js)
     $('.dctrl', el).onclick = e => {
@@ -238,7 +241,7 @@ class Dialogue {
     this.iv = setInterval(() => { i++; this.r.textContent = t.slice(0, i); this.hd.textContent = t.slice(i); if (i % 3 === 1 && t[i - 1] !== ' ') Snd.tick(); if (i >= t.length) this.fin() }, ms);
   }
   speaker(k) {
-    this.ch = this.cast[k]; this.el.style.setProperty('--tc', this.ch.cfg.dk);
+    this.ch = this.cast[k]; this.el.style.setProperty('--tc', this.ch.cfg.dk); document.documentElement.dataset.ch = k;
     if (this.at) { this.f = this.at.list.find(x => x.n === BOX[k]); this.paint() }
     this.onSpeaker && this.onSpeaker(k);
   }
